@@ -1,103 +1,68 @@
-import Image from "next/image";
+export default function HomePage() {
+  const products = [
+    { name: "Floral Summer Dress", price: "Rs. 3,200", img: "/dress1.jpg" },
+    { name: "Elegant Evening Gown", price: "Rs. 7,500", img: "/dress2.jpg" },
+    { name: "Casual Denim Jacket", price: "Rs. 4,000", img: "/dress3.jpg" },
+    { name: "Traditional Embroidered Suit", price: "Rs. 5,800", img: "/dress4.jpg" },
+    { name: "Western Party Outfit", price: "Rs. 6,200", img: "/dress5.jpg" },
+    { name: "Classic Black Saree", price: "Rs. 8,000", img: "/dress6.jpg" },
+  ];
 
-export default function Home() {
+  const categories = [
+    "Formal Wear",
+    "Casual Wear",
+    "Party Dresses",
+    "Traditional Collection",
+    "Western Trendy Outfits",
+    "Kids Fashion",
+    "Accessories & Jewelry",
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      {/* 🏠 Home */}
+      <section id="home" className="min-h-screen flex flex-col items-center justify-center text-center px-6">
+        <h2 className="text-4xl font-bold mb-8 text-yellow-200">Our Latest Collection</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {products.map((item, i) => (
+            <div key={i} className="bg-white text-blue-900 p-4 rounded-xl shadow-lg hover:scale-105 transition-transform">
+              <img src={item.img} alt={item.name} className="w-full h-64 object-cover rounded-lg" />
+              <h3 className="text-xl font-semibold mt-3">{item.name}</h3>
+              <p className="text-gray-700 mb-4">{item.price}</p>
+              <button className="bg-pink-500 text-white px-4 py-2 rounded-md hover:bg-pink-700 transition">Shop Now</button>
+            </div>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* 📖 About */}
+      <section id="about" className="min-h-screen flex flex-col items-center justify-center text-center px-6 bg-blue-700/80">
+        <h2 className="text-3xl font-bold text-yellow-200 mb-4">About Elegance Boutique</h2>
+        <p className="max-w-3xl text-lg leading-relaxed text-white mb-10">
+          Welcome to <strong>Elegance Boutique</strong> — your one-stop shop for chic and stylish outfits.
+          We bring you quality fabrics, latest trends, and handcrafted designs that define your style.
+        </p>
+
+        <h3 className="text-2xl font-semibold text-yellow-100 mb-4">Our Collections</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-blue-900">
+          {categories.map((cat, i) => (
+            <div key={i} className="bg-white p-4 rounded-lg shadow-md hover:scale-105 transition-transform">
+              <p className="font-semibold">{cat}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 📞 Contact */}
+      <section id="contact" className="min-h-screen flex flex-col items-center justify-center text-center px-6 bg-blue-500/80">
+        <h2 className="text-3xl font-bold text-yellow-200 mb-4">Get in Touch</h2>
+        <p className="text-lg mb-6 text-white">We’d love to style you! Reach us at:</p>
+        <div className="space-y-2 text-white">
+          <p>📞 Phone: +92 300 9876543</p>
+          <p>📧 Email: info@eleganceboutique.pk</p>
+          <p>📍 Address: Mall Road, Lahore, Pakistan</p>
+        </div>
+      </section>
+    </>
   );
 }
